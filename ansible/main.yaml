@@ -1,0 +1,29 @@
+- hosts: localhost
+  pre_tasks:
+    - name: Register current user
+      shell: whoami
+      register: current_user
+
+- hosts: localhost
+  vars_prompt:
+    - name: choice_upgrade_distro
+      prompt: "Do you want to upgrade your distro? [y/N]"
+      private: false  
+  
+  become: true
+  roles:
+    - base
+#    - fonts
+    - nnn
+    - zsh
+#    - mint_themes
+#    - kitty
+    - htop
+    - lsd
+    - fastfetch
+
+- hosts: localhost
+  tags: dotfiles
+  become: false
+  roles:
+    - dotfiles
